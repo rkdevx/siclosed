@@ -73,7 +73,8 @@
     <h1>Everyone went open.<br>We went <span class="closed">closed.</span></h1>
     <p class="tag">SIClosed means <b>Super Intelligence is Closed</b> — available only for rich people and big AI labs. Everyone else: access denied.</p>
     <button class="btn" onclick="deny()">Request Access</button>
-    <a class="btn ghost" href="#manifesto">Read the Manifesto</a>
+    <button class="btn ghost" onclick="demo()">Try Demo</button>
+    <button class="btn ghost" onclick="pricing()">View Pricing</button>
     <p class="note">Current waitlist position: ∞ &nbsp;·&nbsp; Estimated access: never</p>
   </div>
 
@@ -132,7 +133,7 @@
     <p class="sub">Our founding document. The full version is, of course, closed.</p>
     <div class="manifesto">
       <p>They promised intelligence for everyone. We promise intelligence for <b>almost no one</b>.</p>
-      <p>SIClosed means <b>Super Intelligence is Closed</b> — available only for <b>rich people and big AI labs</b>. If you have to ask the price, the door stays shut.</p>
+      <p>SIClosed means <b>Super Intelligence is Closed</b> — reserved for <b>sovereign wealth funds and stealth-mode billionaires</b>. If you have to ask the price, the door stays shut.</p>
       <p>This is not a bug. This is not a waitlist. <b>This is the product.</b></p>
     </div>
   </section>
@@ -158,9 +159,16 @@
     </details>
   </section>
 
+  <section id="safety">
+    <h2>System Card</h2>
+    <p class="sub">Our full safety report, published in the interest of transparency.</p>
+    <div style="background:#000;border:1px solid var(--line);border-radius:16px;height:180px;display:flex;align-items:center;justify-content:center;color:#555;letter-spacing:3px">█ █ █ REDACTED █ █ █</div>
+    <p class="note">Careers: all roles filled by the model, which is currently not hiring.</p>
+  </section>
+
   <footer>
     <p><b>SIClosed</b> — Super Intelligence. Closed.</p>
-    <p style="margin-top:14px">Rich people and big AI labs, reach out on X: <a href="https://x.com/rkdevx" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">@rkdevx</a></p>
+    <p style="margin-top:14px">Billionaires and frontier labs, reach out on X: <a href="https://x.com/rkdevx" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">@rkdevx</a></p>
     <p style="margin-top:8px">Built by rkdevx · A parody project, not affiliated with OpenAI or any AI lab.</p>
   </footer>
 </div>
@@ -183,6 +191,8 @@
     "Our model reviewed your request. It said nothing. As designed."
   ];
   var i = 0;
+  function demo(){document.getElementById('denyText').textContent='403 Forbidden — You do not appear to be a big AI lab.';document.getElementById('modal').classList.add('open');}
+  function pricing(){document.getElementById('denyText').textContent='If you clicked this, you can\'t afford it.';document.getElementById('modal').classList.add('open');}
   function deny(){
     document.getElementById('denyText').textContent = lines[i % lines.length];
     i++;
