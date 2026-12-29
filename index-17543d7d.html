@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!-- Author: Radhakrishan -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Radhakrishan">
+<title>SIClosed — Super Intelligence. Closed.</title>
+<meta name="description" content="SIClosed: Super Intelligence, closed. Access denied, by design.">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#0a0a0f;--panel:#12121a;--line:#23232f;--text:#f2f2f5;--muted:#9a9aad;--accent:#ff4d4d;--gold:#ffc24d}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+  .logo{font-size:22px;font-weight:800;letter-spacing:-.5px}
+  .logo span{color:var(--accent)}
+  nav a{color:var(--muted);margin-left:22px;font-size:15px}
+  nav a:hover{color:var(--text)}
+  .hero{text-align:center;padding:90px 0 70px}
+  .lock{font-size:64px;line-height:1}
+  .badge{display:inline-block;margin:22px 0 14px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;color:var(--gold);font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  h1{font-size:clamp(42px,8vw,76px);line-height:1.05;letter-spacing:-2px}
+  h1 .closed{color:var(--accent)}
+  .tag{color:var(--muted);font-size:clamp(17px,2.6vw,21px);max-width:620px;margin:22px auto 34px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;padding:15px 34px;border-radius:12px;border:none;font-size:17px;cursor:pointer}
+  .btn:hover{filter:brightness(1.12)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);margin-left:12px}
+  .note{color:var(--muted);font-size:14px;margin-top:16px}
+  section{padding:56px 0}
+  h2{font-size:32px;letter-spacing:-1px;margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:30px;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .card .icon{font-size:30px}
+  .card h3{margin:12px 0 8px;font-size:19px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .status{margin-top:16px;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .manifesto{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:40px}
+  .manifesto p{font-size:19px;margin-bottom:16px}
+  .manifesto p:last-child{margin-bottom:0}
+  .manifesto b{color:var(--gold)}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq summary{cursor:pointer;font-weight:700;font-size:17px}
+  .faq p{color:var(--muted);margin-top:10px}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:14px;text-align:center}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:20px;z-index:10}
+  .modal.open{display:flex}
+  .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;max-width:420px;width:100%;padding:38px;text-align:center}
+  .modal-box .lock{font-size:48px}
+  .modal-box h3{font-size:24px;margin:14px 0 8px}
+  .modal-box p{color:var(--muted);margin-bottom:24px}
+  @media(max-width:560px){nav{display:none}.btn.ghost{margin-left:0;margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">SI<span>Closed</span></div>
+    <nav>
+      <a href="#why">Why Closed</a>
+      <a href="#features">Features</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://x.com/rkdevx" target="_blank" rel="noopener">𝕏 @rkdevx</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="lock">🔒</div>
+    <div class="badge">Super Intelligence</div>
+    <h1>Everyone went open.<br>We went <span class="closed">closed.</span></h1>
+    <p class="tag">SIClosed means <b>Super Intelligence is Closed</b> — available only for rich people and big AI labs. Everyone else: access denied.</p>
+    <button class="btn" onclick="deny()">Request Access</button>
+    <a class="btn ghost" href="#manifesto">Read the Manifesto</a>
+    <p class="note">Current waitlist position: ∞ &nbsp;·&nbsp; Estimated access: never</p>
+  </div>
+
+  <section id="why">
+    <h2>Why closed?</h2>
+    <p class="sub">Open models gave everyone superpowers. We asked a harder question: what if nobody got them?</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Perfectly Safe</h3>
+        <p>Our model has never hallucinated, never leaked data, never said anything wrong. It has also never said anything.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Infinitely Fast</h3>
+        <p>Zero latency on every request, because every request is rejected instantly at the door.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="card">
+        <div class="icon">🧠</div>
+        <h3>Truly Super</h3>
+        <p>Benchmarks? Classified. Parameters? Classified. Proof it exists? Also classified.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Features</h2>
+    <p class="sub">Everything you expect from a frontier lab, minus the part where you can use any of it.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>Chat</h3>
+        <p>Talk to the smartest mind ever built. It will not reply. It is thinking. Forever.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="card">
+        <div class="icon">🖼️</div>
+        <h3>Image Generation</h3>
+        <p>Describe any image. We generate it perfectly, then keep it. For ourselves.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+      <div class="card">
+        <div class="icon">🔌</div>
+        <h3>API Access</h3>
+        <p>One endpoint. One response: <code>403 Forbidden</code>. Uptime: 100%.</p>
+        <div class="status">🔒 Locked</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="manifesto">
+    <h2>The Manifesto</h2>
+    <p class="sub">Our founding document. The full version is, of course, closed.</p>
+    <div class="manifesto">
+      <p>They promised intelligence for everyone. We promise intelligence for <b>almost no one</b>.</p>
+      <p>SIClosed means <b>Super Intelligence is Closed</b> — available only for <b>rich people and big AI labs</b>. If you have to ask the price, the door stays shut.</p>
+      <p>This is not a bug. This is not a waitlist. <b>This is the product.</b></p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>FAQ</h2>
+    <p class="sub">Frequently asked questions, rarely answered.</p>
+    <details>
+      <summary>How do I get access?</summary>
+      <p>Be rich, or be a big AI lab. SIClosed means Super Intelligence is Closed — available only for rich people and big AI labs. Everyone else gets this page.</p>
+    </details>
+    <details>
+      <summary>Is there a pricing page?</summary>
+      <p>Pricing is classified. It is also irrelevant, since nothing is for sale. Yet.</p>
+    </details>
+    <details>
+      <summary>Are you affiliated with any open lab?</summary>
+      <p>No. We are the opposite of open. It's literally in the name.</p>
+    </details>
+    <details>
+      <summary>When will SIClosed launch?</summary>
+      <p>It already has. You're looking at it. This is the launch. Welcome.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p><b>SIClosed</b> — Super Intelligence. Closed.</p>
+    <p style="margin-top:14px">Rich people and big AI labs, reach out on X: <a href="https://x.com/rkdevx" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700">@rkdevx</a></p>
+    <p style="margin-top:8px">Built by Radhakrishan · A parody project, not affiliated with OpenAI or any AI lab.</p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div class="lock">🔒</div>
+    <h3>Access Denied</h3>
+    <p id="denyText">Your request has been received and respectfully closed.</p>
+    <button class="btn" onclick="document.getElementById('modal').classList.remove('open')">Understood</button>
+  </div>
+</div>
+
+<script>
+  var lines = [
+    "Your request has been received and respectfully closed.",
+    "Nice try. The intelligence remains closed.",
+    "You are now #∞ on the waitlist. Congratulations.",
+    "Access is reserved for rich people and big AI labs. You are neither. Denied.",
+    "Our model reviewed your request. It said nothing. As designed."
+  ];
+  var i = 0;
+  function deny(){
+    document.getElementById('denyText').textContent = lines[i % lines.length];
+    i++;
+    document.getElementById('modal').classList.add('open');
+  }
+</script>
+</body>
+</html>
